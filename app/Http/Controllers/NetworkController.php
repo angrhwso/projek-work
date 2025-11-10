@@ -1,7 +1,10 @@
+<?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Device;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 use Ndum\Laravel\Snmp;
 
 class NetworkController extends Controller
@@ -53,7 +56,7 @@ class NetworkController extends Controller
             'daftarAP' => $devices->where('type', 'Access Point'), // Filter hanya AP
         ];
         
-        return view('dashboard', $dataDashboard); // Mengirim data ke view dashboard.blade.php
+        return view('devices.dashboard', $dataDashboard); // Mengirim data ke views/devices/dashboard.blade.php
     }
 
     public function monitor(Device $device)
